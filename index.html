@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Colorful To-Do List</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#eef0f4;
+    display:flex;
+    justify-content:center;
+    margin-top:50px;
+}
+
+.container{
+    background:white;
+    width:380px;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#4a90e2;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+    margin-top:15px;
+}
+
+li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:10px;
+    font-size:16px;
+}
+
+.task{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+}
+
+.completed{
+    text-decoration:line-through;
+    opacity:0.6;
+}
+
+/* Colors */
+.gray{ background:#f1f3f5; }
+.yellow{ background:#ffe066; }
+.green{ background:#b7e4a1; }
+.blue{ background:#cfe9ff; }
+
+.delete{
+    background:white;
+    border:1px solid #ccc;
+    border-radius:6px;
+    padding:5px 8px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>To-Do List</h2>
+
+    <div class="input-box">
+        <input type="text" id="todoInput" placeholder="Add a new task...">
+        <button id="addBtn">Add</button>
+    </div>
+
+    <ul id="todoList">
+        <!-- Default Tasks -->
+        <li class="gray">
+            <div class="task">
+                📘 <span>Buy groceries</span>
+            </div>
+            <button class="delete">🗑️</button>
+        </li>
+
+        <li class="yellow">
+            <div class="task">
+                📖 <span>Read a book</span>
+            </div>
+            <button class="delete">🗑️</button>
+        </li>
+
+        <li class="green">
+            <div class="task">
+                🐾 <span>Walk the dog</span>
+            </div>
+            <button class="delete">🗑️</button>
+        </li>
+
+        <li class="blue">
+            <div class="task">
+                ✅ <span>Finish project</span>
+            </div>
+            <button class="delete">🗑️</button>
+        </li>
+    </ul>
+</div>
+
+<script>
+const input = document.getElementById("todoInput");
+const addBtn = document.getElementById("addBtn");
+const list = document.getElementById("todoList");
+
+const colors = ["gray","yellow","green","blue"];
+const icons = ["📘","📖","✏️","📚"];
+
+function addTask(){
+    if(input.value.trim()==="") return;
+
+    const li = document.createElement("li");
+    li.className = colors[Math.floor(Math.random()*colors.length)];
+
+    const taskDiv = document.createElement("div");
+    taskDiv.className = "task";
+
+    const icon = document.createElement("span");
+    icon.textContent = icons[Math.floor(Math.random()*icons.length)];
+
+    const text = document.createElement("span");
+    text.textContent = input.value;
+
+    taskDiv.onclick = () => {
+        text.classList.toggle("completed");
+    };
+
+    const del = document.createElement("button");
+    del.textContent = "🗑️";
+    del.className = "delete";
+    del.onclick = () => li.remove();
+
+    taskDiv.appendChild(icon);
+    taskDiv.appendChild(text);
+    li.appendChild(taskDiv);
+    li.appendChild(del);
+    list.appendChild(li);
+
+    input.value="";
+}
+
+addBtn.onclick = addTask;
+input.addEventListener("keypress", e=>{
+    if(e.key==="Enter") addTask();
+});
+</script>
+
+</body>
+</html>
